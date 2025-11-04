@@ -1,14 +1,19 @@
 .dashboard-screen {
   height: 100vh;
-  background: #f9fafb;
+  background: var(--gray-50);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn var(--transition-normal);
 }
 
 .dashboard-header {
   background: white;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  padding: 1rem;
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem;
+  position: relative;
+  z-index: 10;
+  transition: transform var(--transition-fast);
 }
 
 .dashboard-header-top {
@@ -88,28 +93,46 @@
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  animation: slideIn var(--transition-normal);
 }
 
 .dashboard-card {
-  border-radius: 0.5rem;
-  padding: 1rem;
+  border-radius: 1rem;
+  padding: 1.25rem;
   color: white;
   cursor: pointer;
-  transition: box-shadow 0.2s;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.dashboard-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-100%);
+  transition: transform var(--transition-normal);
 }
 
 .dashboard-card:hover {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+}
+
+.dashboard-card:hover::before {
+  transform: translateX(0);
 }
 
 .dashboard-card-blue {
-  background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+  background: var(--primary-gradient);
 }
 
 .dashboard-card-purple {
-  background: linear-gradient(to bottom right, #9333ea, #7e22ce);
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
 }
 
 .dashboard-card-icon {
@@ -224,19 +247,24 @@
 
 .dashboard-calendar-item {
   background: white;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  margin-bottom: 0.75rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: box-shadow 0.2s;
+  transition: all var(--transition-normal);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border: 1px solid var(--gray-100);
+  animation: scaleIn var(--transition-normal);
 }
 
 .dashboard-calendar-item:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--gray-200);
+  background: var(--gray-50);
 }
 
 .dashboard-calendar-left {

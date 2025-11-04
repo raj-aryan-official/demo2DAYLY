@@ -1,13 +1,34 @@
 .profile-screen {
   height: 100vh;
-  background: #f9fafb;
+  background: var(--gray-50);
+  animation: fadeIn var(--transition-normal);
 }
 
 .profile-header {
-  background: linear-gradient(to bottom right, #2563eb, #9333ea);
+  background: var(--primary-gradient);
   color: white;
-  padding: 1.5rem;
-  padding-bottom: 3rem;
+  padding: 2rem;
+  padding-bottom: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='0.1' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.3;
+  animation: float 20s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 .profile-close-button {
@@ -64,49 +85,87 @@
 
 .profile-card {
   background: white;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  padding: 1.5rem;
-  margin-bottom: 1rem;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gray-100);
+  transition: all var(--transition-normal);
+  animation: scaleIn var(--transition-normal);
+  transform: translateZ(0);
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--gray-200);
 }
 
 .profile-card-title {
   font-weight: bold;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  color: var(--gray-900);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .profile-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  gap: 1.5rem;
+  padding: 0.5rem;
 }
 
 .profile-stat {
   text-align: center;
+  padding: 1rem;
+  background: var(--gray-50);
+  border-radius: 1rem;
+  transition: all var(--transition-normal);
+  border: 1px solid transparent;
+}
+
+.profile-stat:hover {
+  transform: translateY(-3px);
+  background: white;
+  border-color: var(--gray-200);
 }
 
 .profile-stat-value {
-  font-size: 1.875rem;
+  font-size: 2rem;
   font-weight: bold;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
 }
 
-.profile-stat-blue {
-  color: #2563eb;
+.profile-stat-blue .profile-stat-value {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.profile-stat-green {
-  color: #16a34a;
+.profile-stat-green .profile-stat-value {
+  background: var(--secondary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.profile-stat-orange {
-  color: #ea580c;
+.profile-stat-orange .profile-stat-value {
+  background: var(--warning-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .profile-stat-label {
-  font-size: 0.75rem;
-  color: #4b5563;
-  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin-top: 0.5rem;
+  font-weight: 500;
 }
 
 .profile-review {
@@ -137,22 +196,37 @@
 
 .profile-progress-bar {
   width: 100%;
-  background: #e5e7eb;
+  background: var(--gray-100);
   border-radius: 9999px;
-  height: 0.5rem;
+  height: 0.75rem;
+  overflow: hidden;
+  padding: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .profile-progress-fill {
-  height: 0.5rem;
+  height: 100%;
   border-radius: 9999px;
+  transition: width var(--transition-normal) ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .profile-progress-blue {
-  background: #2563eb;
+  background: var(--primary-gradient);
 }
 
 .profile-progress-purple {
-  background: #9333ea;
+  background: linear-gradient(135deg, #9333ea, #7e22ce);
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .profile-cta-button {

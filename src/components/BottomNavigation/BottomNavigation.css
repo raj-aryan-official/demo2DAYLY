@@ -1,38 +1,79 @@
 .bottom-navigation {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  border-top: 1px solid #e5e7eb;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gray-200);
   display: flex;
   justify-content: space-around;
-  padding: 0.75rem 0;
+  padding: 0.75rem 1.5rem;
   z-index: 40;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 400px;
+  animation: slideIn var(--transition-normal);
 }
 
 .nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #4b5563;
+  color: var(--gray-600);
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: all var(--transition-normal);
+  border-radius: 1rem;
+  position: relative;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  width: 0;
+  height: 3px;
+  background: var(--primary-gradient);
+  transition: width var(--transition-normal);
+  border-radius: 3px;
+}
+
+.nav-item:hover {
+  color: var(--primary-dark);
+  transform: translateY(-2px);
 }
 
 .nav-item.active {
-  color: #2563eb;
+  color: var(--primary-dark);
+}
+
+.nav-item.active::before {
+  width: 50%;
 }
 
 .nav-icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: transform var(--transition-normal);
+}
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.1);
 }
 
 .nav-label {
   font-size: 0.75rem;
-  margin-top: 0.25rem;
+  margin-top: 0.375rem;
+  font-weight: 500;
+  opacity: 0.8;
+  transition: opacity var(--transition-normal);
+}
+
+.nav-item:hover .nav-label {
+  opacity: 1;
 }
 

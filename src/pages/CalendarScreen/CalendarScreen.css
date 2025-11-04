@@ -1,14 +1,20 @@
 .calendar-screen {
   height: 100vh;
-  background: #f9fafb;
+  background: var(--gray-50);
   display: flex;
   flex-direction: column;
+  animation: fadeIn var(--transition-normal);
 }
 
 .calendar-header {
   background: white;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  padding: 1rem;
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem;
+  position: relative;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .calendar-header-top {
@@ -56,16 +62,22 @@
 
 .calendar-card {
   background: white;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: box-shadow 0.2s;
+  transition: all var(--transition-normal);
   position: relative;
+  border: 1px solid var(--gray-100);
+  animation: scaleIn var(--transition-normal);
+  transform: translateZ(0);
 }
 
 .calendar-card:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gray-200);
+  background: var(--gray-50);
 }
 
 .calendar-favorite-button {
@@ -122,31 +134,64 @@
 
 .calendar-progress-bar {
   width: 100%;
-  background: #e5e7eb;
+  background: var(--gray-100);
   border-radius: 9999px;
-  height: 0.25rem;
+  height: 0.5rem;
+  overflow: hidden;
+  margin-top: 1rem;
+  padding: 2px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .calendar-progress-fill {
-  height: 0.25rem;
+  height: 100%;
   border-radius: 9999px;
+  transition: width var(--transition-normal) ease-in-out;
+  background-size: 200% 200%;
+  animation: shimmer 2s infinite linear;
 }
 
 .calendar-add-card {
-  background: linear-gradient(to bottom right, #f3f4f6, #e5e7eb);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, var(--gray-50), white);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: box-shadow 0.2s;
-  border: 2px dashed #d1d5db;
+  transition: all var(--transition-normal);
+  border: 2px dashed var(--gray-300);
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+  animation: scaleIn var(--transition-normal);
+}
+
+.calendar-add-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 0;
 }
 
 .calendar-add-card:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.calendar-add-card:hover::before {
+  opacity: 1;
+}
+
+.calendar-add-card:hover .calendar-add-plus-icon,
+.calendar-add-card:hover .calendar-add-text {
+  color: white;
+  position: relative;
+  z-index: 1;
 }
 
 .calendar-add-content {
